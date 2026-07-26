@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2 21 7 12 12 3 7Z" fill="#0ad197" />
+          <path d="M3 7 12 12v10L3 17Z" fill="#04bf8a" />
+          <path d="M21 7 12 12v10l9-5Z" fill="#03906a" />
+          <path d="M13.2 6.6 9.3 12.6h2.4l-.9 4.4 3.9-6h-2.4Z" fill="#fff" opacity=".95" />
+        </svg>
+        TORBOX
+      </div>
+      <div class="header-actions">
+        <a href="https://torbox.app" target="_blank" class="icon-btn" title="Open torbox.app">↗</a>
+        <button id="settingsBtn" class="icon-btn" title="Settings">⚙</button>
+      </div>
+    </header>
+
+    <!-- Settings panel (hidden by default) -->
+    <section id="settings" class="panel hidden">
+      <label class="field">
+        <span>API key</span>
+        <input id="apiKey" type="password" placeholder="Paste your TorBox API key" />
+      </label>
+      <label class="checkbox">
+        <input id="interceptToggle" type="checkbox" />
+        Intercept magnet-link clicks on web pages
+      </label>
+      <div class="row">
+        <button id="saveSettings" class="primary">Save</button>
+        <a href="https://torbox.app/settings" target="_blank" class="link">Get API key ↗</a>
+      </div>
+      <p id="settingsMsg" class="msg"></p>
+    </section>
+
+    <!-- Add panel -->
+    <section id="addPanel" class="panel">
+      <textarea id="magnetInput" rows="3" placeholder="Paste a magnet link (or magnet hash)…"></textarea>
+      <div id="cacheRow" class="cacherow hidden">
+        <span id="cacheBadge" class="badge unknown">checking</span>
+        <span id="cacheText" class="cachetext"></span>
+      </div>
+      <div class="row">
+        <button id="addBtn" class="primary hidden">Add to TorBox</button>
+        <button id="grabBtn" class="primary hidden">Download</button>
+      </div>
+      <p id="addMsg" class="msg"></p>
+    </section>
+
+    <!-- Downloads panel -->
+    <section class="panel">
+      <div class="section-head">
+        <h2>Downloads</h2>
+        <span id="listStatus" class="status"></span>
+        <button id="refreshBtn" class="icon-btn" title="Refresh">⟳</button>
+      </div>
+      <div id="list" class="list">
+        <p class="muted" id="listEmpty">Loading…</p>
+      </div>
+    </section>
+
+    <script src="torbox.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
